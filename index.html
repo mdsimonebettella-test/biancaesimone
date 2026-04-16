@@ -3,11 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biancamaria & Simone — 3 Ottobre 2026</title>
+<title>Matrimonio di Biancamaria & Simone — 03/10/2026</title>
+<meta name="description" content="Villa Fegotto, Chiaramonte Gulfi (RG) — 3 ottobre 2026">
+<meta property="og:title" content="Matrimonio di Biancamaria & Simone — 03/10/2026">
+<meta property="og:description" content="Villa Fegotto, Chiaramonte Gulfi (RG) — 3 ottobre 2026">
+<meta property="og:type" content="website">
+<meta property="og:image" content="">
+<meta property="og:url" content="https://biancaesimone.it">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Jost:wght@300;400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
-<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -28,7 +34,8 @@
 }
 
 html{scroll-behavior:smooth}
-body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html{overflow-x:hidden;max-width:100%}
+body{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:18px;background:var(--paper);color:var(--ink);overflow-x:hidden;max-width:100%}
 
 /* ── HEADER ── */
 .site-header{
@@ -42,6 +49,14 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
   background:rgba(250,246,240,0.96);
   backdrop-filter:blur(10px);
   border-bottom-color:var(--border);
+}
+@media(max-width:600px){
+  .site-header{
+    background:rgba(250,246,240,0.97);
+    backdrop-filter:blur(8px);
+    border-bottom-color:var(--border);
+    padding:14px 18px;
+  }
 }
 .header-names{
   font-family:'Great Vibes',cursive;
@@ -61,10 +76,36 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
 /* ── PANNELLO LISTA ── */
 #lista-panel{
   display:none;position:fixed;inset:0;z-index:200;
-  background:var(--paper);overflow-y:auto;
+  background-color:var(--paper);overflow-y:auto;
 }
 #lista-panel.open{display:block;animation:slideIn 0.35s ease}
 @keyframes slideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+#lista-panel::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;
+  background-image:url('listanozze_sfondo_trasp_orizz_lnnz.png');
+  background-size:cover;
+  background-position:center top;
+  background-repeat:no-repeat;
+  pointer-events:none;
+}
+#lista-panel::after{
+  content:'';
+  position:fixed;inset:0;z-index:0;
+  background:radial-gradient(ellipse at center, rgba(250,246,240,0.78) 25%, transparent 72%);
+  pointer-events:none;
+}
+@media(max-width:768px){
+  #lista-panel::before{
+    background-image:url('listanozzeverticaletrasplight.png');
+    background-position:center center;
+  }
+  #lista-panel::after{
+    background:radial-gradient(ellipse at center, rgba(250,246,240,0.82) 30%, transparent 70%);
+  }
+}
+
 
 .lista-close{
   position:fixed;top:22px;right:28px;z-index:210;
@@ -104,19 +145,30 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
   .hero-floral-frame.mobile{display:block}
 }
 
-.hero-inner{position:relative;z-index:2;max-width:580px}
+.hero-inner{
+  position:relative;z-index:2;max-width:580px;
+  padding:40px 48px;
+}
+.hero-inner::before{
+  content:'';
+  position:absolute;
+  inset:-40px -60px;
+  background:radial-gradient(ellipse at center, rgba(250,246,240,0.82) 30%, transparent 72%);
+  pointer-events:none;
+  z-index:-1;
+}
 
 .hero-eyebrow{
   font-family:'Cormorant Garamond',serif;
-  font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:24px;
+  font-size:15px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--ink);font-weight:300;margin-bottom:24px;
   opacity:0;animation:up 0.7s 0.1s forwards;
 }
 .hero-names{
   font-family:'Great Vibes',cursive;
   font-size:clamp(52px,10vw,88px);
   font-weight:400;line-height:1.15;letter-spacing:1px;
-  color:var(--ink);
+  color:var(--rose);
   opacity:0;animation:up 0.7s 0.25s forwards;
 }
 .hero-names-line{display:block}
@@ -131,11 +183,11 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
   margin:28px auto;opacity:0;animation:up 0.7s 0.4s forwards;
 }
 .hero-copy{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(16px,2.2vw,20px);
-  font-style:normal;font-weight:300;
-  line-height:1.85;color:var(--muted);
-  max-width:420px;margin:0 auto;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(22px,3vw,32px);
+  font-style:normal;font-weight:400;
+  line-height:1.7;color:var(--muted);
+  max-width:480px;margin:0 auto;
   opacity:0;animation:up 0.7s 0.55s forwards;
 }
 .hero-when{
@@ -147,7 +199,7 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
   font-weight:300;letter-spacing:0.06em;color:var(--ink);
 }
 .hero-when-detail{
-  font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:0.08em;
+  font-size:12px;color:var(--ink);margin-top:4px;letter-spacing:0.08em;
   font-family:'Cormorant Garamond',serif;font-weight:300;
 }
 .hero-scroll-hint{
@@ -182,8 +234,9 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
 .info-inner{max-width:660px;margin:0 auto}
 .info-kicker{
   font-family:'Cormorant Garamond',serif;
-  font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:20px;font-weight:300;
+  font-size:clamp(26px,4vw,34px);font-weight:300;
+  color:var(--ink);margin-bottom:32px;
+  letter-spacing:0.02em;
 }
 .info-title{
   font-family:'Cormorant Garamond',serif;
@@ -297,47 +350,117 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
   font-size:clamp(26px,4vw,34px);font-weight:300;
   margin-bottom:8px;line-height:1.2;
 }
-.rsvp-sub{font-size:14px;color:var(--muted);margin-bottom:32px;font-weight:300;line-height:1.7;font-family:'Cormorant Garamond',serif;}
+.rsvp-sub{font-size:14px;color:var(--muted);margin-bottom:24px;font-weight:300;line-height:1.7;font-family:'Cormorant Garamond',serif;}
 .rsvp-deadline{
-  display:inline-block;font-size:11px;color:var(--rose-deep);
-  border:1px solid rgba(168,94,110,0.25);
+  display:inline-block;font-size:11px;color:var(--rose);
+  border:1px solid rgba(196,122,138,0.25);
   padding:3px 10px;border-radius:3px;
   margin-bottom:28px;letter-spacing:0.06em;
   font-family:'Cormorant Garamond',serif;font-weight:300;
+}
+.rsvp-how{
+  display:flex;flex-direction:column;gap:10px;
+  margin-bottom:36px;padding:18px 20px;
+  background:var(--paper);border-radius:8px;border:1px solid var(--border);
+}
+.rsvp-how-step{
+  display:flex;align-items:baseline;gap:12px;
+  font-size:13px;color:var(--muted);
+  font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.5;
+}
+.rsvp-how-n{
+  flex-shrink:0;width:20px;height:20px;border-radius:50%;
+  background:var(--rose-pale);color:var(--rose);
+  font-size:11px;font-weight:400;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
 }
 .form-field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
 .form-field label{
   font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);
   font-family:'Cormorant Garamond',serif;font-weight:300;
 }
-.form-field input,.form-field select{
+.form-field input,.form-field select,.form-field textarea{
   background:transparent;border:none;border-bottom:1px solid var(--border);
   padding:8px 0;font-size:15px;font-family:'Cormorant Garamond',serif;color:var(--ink);
   outline:none;transition:border-color 0.2s;-webkit-appearance:none;border-radius:0;
   font-weight:300;
 }
-.form-field input:focus,.form-field select:focus{border-bottom-color:var(--rose)}
-.form-field input::placeholder{color:var(--muted);font-weight:300}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-bottom-color:var(--rose)}
+.form-field input::placeholder,.form-field textarea::placeholder{color:var(--muted);font-weight:300}
+.form-field textarea{resize:none;line-height:1.5}
+.form-field select option{background:var(--paper)}
 .form-two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-
-.rsvp-presence{margin-bottom:24px}
-.rsvp-presence-label{
-  font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:12px;display:block;
-  font-family:'Cormorant Garamond',serif;font-weight:300;
+.rsvp-step{display:none}
+.rsvp-step.active{display:block;animation:stepIn 0.3s ease}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.search-row{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-bottom:16px}
+.search-row .form-field{margin-bottom:0}
+.btn-cerca{
+  background:var(--ink);color:var(--paper);border:none;
+  padding:12px 28px;font-size:13px;font-weight:400;
+  font-family:'Cormorant Garamond',serif;cursor:pointer;
+  letter-spacing:0.08em;transition:opacity 0.2s;border-radius:6px;
 }
-.presence-opts{display:flex;gap:12px}
-.presence-opt{
-  flex:1;padding:12px;text-align:center;cursor:pointer;
+.btn-cerca:hover{opacity:0.82}
+.btn-cerca:disabled{opacity:0.4;cursor:not-allowed}
+.search-hint{font-size:12px;color:var(--muted);font-family:'Cormorant Garamond',serif;font-style:italic;line-height:1.6}
+.nucleo-card{
+  border:1px solid var(--border);border-radius:8px;
+  padding:20px 22px;margin-bottom:20px;background:var(--paper);
+}
+.nucleo-card-label{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);font-family:'Cormorant Garamond',serif;margin-bottom:6px;}
+.nucleo-card-nome{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--ink);line-height:1.35;}
+.nucleo-card-posti{font-size:12px;color:var(--muted);margin-top:5px;font-family:'Cormorant Garamond',serif;font-style:italic;}
+.confirm-opts{display:flex;gap:10px}
+.confirm-opt{
+  flex:1;padding:11px;text-align:center;cursor:pointer;
   border:1px solid var(--border);border-radius:6px;
   font-size:14px;transition:all 0.15s;background:transparent;
+  font-family:'Cormorant Garamond',serif;color:var(--muted);font-weight:300;
+}
+.confirm-opt:hover{border-color:var(--muted);color:var(--ink)}
+.presence-opts{display:flex;gap:12px;margin-bottom:8px}
+.presence-opt{
+  flex:1;padding:13px;text-align:center;cursor:pointer;
+  border:1px solid var(--border);border-radius:6px;
+  font-size:15px;transition:all 0.15s;background:transparent;
   font-family:'Cormorant Garamond',serif;color:var(--muted);font-weight:300;
 }
 .presence-opt:hover{border-color:var(--muted);color:var(--ink)}
 .presence-opt.yes-on{border-color:var(--sage);color:var(--sage);background:rgba(122,153,128,0.07)}
 .presence-opt.no-on{border-color:var(--rose);color:var(--rose);background:rgba(196,122,138,0.07)}
-.guests-row{display:none;margin-bottom:18px}
-
+.acc-row{
+  border-left:2px solid var(--rose-pale);
+  padding:14px 0 14px 18px;margin-bottom:16px;
+  animation:stepIn 0.25s ease;
+}
+.acc-row-label{
+  font-size:10px;letter-spacing:0.13em;text-transform:uppercase;
+  color:var(--rose);font-family:'Cormorant Garamond',serif;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.acc-row-remove{
+  background:none;border:none;cursor:pointer;color:var(--muted);
+  font-size:11px;font-family:'Cormorant Garamond',serif;font-style:italic;
+  text-decoration:underline;text-underline-offset:2px;padding:0;transition:color 0.15s;
+}
+.acc-row-remove:hover{color:var(--rose)}
+.btn-aggiungi{
+  display:block;width:100%;padding:12px;
+  border:1px dashed rgba(196,122,138,0.4);border-radius:6px;
+  background:transparent;cursor:pointer;font-size:14px;color:var(--rose);
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  letter-spacing:0.03em;transition:all 0.15s;margin-bottom:8px;
+}
+.btn-aggiungi:hover{border-color:var(--rose);background:rgba(196,122,138,0.04)}
+.btn-aggiungi:disabled{opacity:0.35;cursor:not-allowed}
+.acc-posti-hint{
+  font-size:11px;color:var(--muted);font-family:'Cormorant Garamond',serif;
+  font-style:italic;text-align:center;margin-bottom:20px;min-height:16px;
+}
+.rsvp-divider{border:none;border-top:1px solid var(--border);margin:28px 0;}
+.rsvp-nav{display:flex;gap:14px;align-items:center;margin-top:8px}
 .btn-send{
   background:var(--ink);color:var(--paper);border:none;
   padding:14px 32px;font-size:13px;font-weight:400;
@@ -346,16 +469,82 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
 }
 .btn-send:hover{opacity:0.82}
 .btn-send:disabled{opacity:0.4;cursor:not-allowed}
-.form-msg{font-size:13px;padding:12px 0;display:none;line-height:1.6;font-family:'Cormorant Garamond',serif;}
-.form-msg.ok{color:var(--sage)}
-.form-msg.err{color:var(--rose)}
+.btn-back{
+  background:none;border:none;cursor:pointer;
+  font-size:12px;color:var(--muted);font-family:'Cormorant Garamond',serif;
+  font-style:italic;padding:0;text-decoration:underline;
+  text-underline-offset:3px;transition:color 0.15s;
+}
+.btn-back:hover{color:var(--ink)}
+.step-msg{font-size:13px;color:var(--rose);font-family:'Cormorant Garamond',serif;
+  font-style:italic;margin-top:10px;min-height:18px;line-height:1.5;}
+
+/* ── RSVP step text styles (extracted from inline) ── */
+.rsvp-prompt{font-size:14px;color:var(--muted);font-family:'Cormorant Garamond',serif;margin-bottom:18px;line-height:1.6}
+.rsvp-prompt-lg{margin-bottom:28px}
+.rsvp-greeting{font-size:17px;font-family:'Cormorant Garamond',serif;font-weight:300;color:var(--ink);margin-bottom:24px;line-height:1.6}
+.rsvp-greeting strong{font-weight:400;font-style:italic}
+.rsvp-absence{font-size:17px;font-family:'Cormorant Garamond',serif;font-weight:300;color:var(--ink);margin-bottom:24px;line-height:1.6}
+.rsvp-absence span{font-size:14px;color:var(--muted)}
+.rsvp-note-label span{font-size:10px;font-weight:300;text-transform:none;letter-spacing:0;color:var(--muted)}
+.grazie-wrap{text-align:center;padding:24px 0 20px}
+.grazie-titolo{font-family:'Great Vibes',cursive;font-size:40px;color:var(--rose);margin-bottom:18px}
+.grazie-testo{font-size:15px;font-family:'Cormorant Garamond',serif;font-weight:300;color:var(--muted);line-height:1.9;max-width:380px;margin:0 auto 28px}
+.btn-altro-wrap{max-width:320px;margin:0 auto;display:block}
+.rsvp-retry{margin-top:14px}
+.search-hint{margin-top:18px}
+
+/* ── SELEZIONE OMONIMI ── */
+.omonimi-wrap{margin-top:16px;animation:stepIn 0.25s ease}
+.omonimi-label{font-size:12px;color:var(--muted);font-family:'Cormorant Garamond',serif;font-style:italic;margin-bottom:10px;line-height:1.6}
+.omonimi-list{display:flex;flex-direction:column;gap:6px}
+.omonimi-opt{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 16px;border:1px solid var(--border);border-radius:6px;
+  background:transparent;cursor:pointer;font-family:'Cormorant Garamond',serif;
+  font-size:15px;color:var(--ink);font-weight:300;
+  transition:all 0.15s;text-align:left;width:100%;
+}
+.omonimi-opt:hover{border-color:var(--rose-light);background:rgba(196,122,138,0.04)}
+.omonimi-opt-nome{font-weight:400}
+.omonimi-opt-iniziali{font-size:12px;color:var(--muted);font-style:italic;letter-spacing:0.04em}
+.omonimi-opt-arrow{font-size:12px;color:var(--rose-light)}
+
+/* ── BRIDGE section ── */
+.bridge{text-align:center;padding:52px 24px 0;background:var(--paper2)}
+.bridge-photo{
+  width:240px;height:240px;border-radius:36%;
+  object-fit:cover;object-position:center 45%;
+  border:3px solid var(--rose-pale);
+  box-shadow:0 4px 20px rgba(42,36,32,0.1);
+  margin:0 auto 24px;display:block;
+}
+@media(max-width:600px){
+  .bridge-photo{width:200px;height:200px}
+}
+.bridge-text{
+  font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;
+  font-style:italic;color:var(--muted);line-height:1.9;
+  max-width:440px;margin:0 auto;
+}
 
 /* ── FOOTER ── */
 .main-footer{
-  text-align:center;padding:52px 24px 48px;
-  border-top:1px solid var(--border);background:var(--paper2);
+  text-align:center;
+  border-top:1px solid var(--border);
+  background:var(--paper2);
+  position:relative;
+  overflow:hidden;
 }
-.footer-floral{margin-bottom:28px;opacity:0.9;max-width:100%;height:auto;display:block;margin-left:auto;margin-right:auto}
+.footer-content{
+  position:relative;z-index:1;
+  padding:52px 24px 48px;
+}
+.footer-bg{
+  display:block;width:100%;height:auto;
+  opacity:0.72;margin:0;pointer-events:none;
+  mix-blend-mode:multiply;
+}
 .footer-names{
   font-family:'Great Vibes',cursive;
   font-size:32px;font-weight:400;color:var(--rose);margin-bottom:14px;
@@ -368,7 +557,7 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
 .footer-date{
   font-family:'Cormorant Garamond',serif;
   font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
-  color:var(--muted);font-weight:300;
+  color:var(--ink);font-weight:300;
 }
 .mf-lista-link{
   display:inline-block;margin-top:20px;
@@ -381,31 +570,47 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
 .mf-lista-link:hover{color:var(--rose);border-bottom-color:var(--rose)}
 
 /* ── LISTA NOZZE (pannello) ── */
-.lista-inner{max-width:520px;margin:0 auto;padding:60px 28px 80px}
+.lista-inner{
+  position:relative;
+  z-index:2;
+  max-width:520px;
+  margin:0 auto;
+  padding:52px 40px 72px;
+  text-align:center;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
 .lista-kicker{
+  display:none;
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(28px,4vw,38px);font-weight:300;
   font-style:italic;color:var(--rose);
   margin-bottom:0;letter-spacing:0.01em;
 }
-.lista-rule{width:32px;height:1px;background:linear-gradient(to right, var(--rose-light), var(--sage-light));margin:24px 0}
+.lista-rule{
+  margin:24px auto; /* centrata */
+}
+
 .lista-intro{
-  font-size:16px;line-height:2;color:var(--muted);font-weight:300;
-  max-width:480px;margin-bottom:32px;
-  font-family:'Cormorant Garamond',serif;font-style:italic;
+  margin:0 auto 32px; /* centrata */
 }
 
 /* Didascalia IBAN a comparsa */
 .iban-caption{text-align:center;margin-bottom:32px}
 .iban-caption-btn{
-  background:none;border:none;cursor:pointer;
+  background:rgba(250,246,240,0.7);
+  border:1px solid var(--rose-light);
+  border-radius:8px;cursor:pointer;
   font-family:'Cormorant Garamond',serif;
-  font-size:13px;color:var(--muted);font-weight:300;
-  text-decoration:underline;text-underline-offset:3px;
-  text-decoration-color:rgba(122,112,106,0.4);
-  transition:color 0.2s;padding:0;
+  font-size:15px;color:var(--ink);font-weight:400;
+  text-decoration:none;
+  padding:12px 24px;
+  transition:all 0.2s;
+  backdrop-filter:blur(4px);
 }
-.iban-caption-btn:hover{color:var(--rose)}
+.iban-caption-btn:hover{color:var(--rose);border-color:var(--rose)}
 .iban-drawer{
   max-height:0;overflow:hidden;
   transition:max-height 0.45s ease, opacity 0.3s;opacity:0;
@@ -413,6 +618,7 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
 .iban-drawer.open{max-height:240px;opacity:1}
 .iban-box{
   border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:12px;
+  background:var(--paper);
 }
 .iban-row{
   display:grid;grid-template-columns:110px 1fr;
@@ -423,10 +629,10 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
 .iban-row:last-child{border-bottom:none}
 .iban-row strong{
   font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
-  color:var(--muted);font-weight:300;
+  color:var(--ink);font-weight:400;
 }
 .iban-row span{color:var(--ink)}
-.iban-code{font-family:monospace;font-size:13px;color:var(--ink);letter-spacing:0.04em}
+.iban-code{font-family:monospace;font-size:13px;color:var(--ink);letter-spacing:0.04em;word-break:break-all}
 .iban-copy-btn{
   background:none;border:1px solid var(--border);border-radius:4px;
   padding:3px 9px;font-size:11px;cursor:pointer;margin-left:10px;
@@ -435,11 +641,24 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
 .iban-copy-btn:hover{background:var(--paper3);color:var(--ink)}
 
 /* ── UTILITIES ── */
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes up{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* colore testo lista — leggibile sulla card */
+.lista-intro,
+.lista-iban,
+.lista-item,
+.lista-item-name,
+.lista-item-desc{
+  color:var(--ink);
+}
+.lista-item-desc{color:var(--muted)}
 
 @media(max-width:600px){
-  .site-header{padding:16px 20px}
-  #hero{padding:90px 20px 120px}
+  #hero{padding:90px 20px 80px}
+  .hero-inner{padding:28px 24px}
   .hero-when{margin-top:24px}
   .timeline::before{left:20px}
   .timeline-item{flex-direction:column;align-items:flex-start;padding-left:44px}
@@ -447,16 +666,20 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
   .timeline-content{padding:0 0 28px 0}
   .timeline-content-left{text-align:left}
   .form-two{grid-template-columns:1fr}
-  .lista-inner{padding:48px 20px 64px}
+  .lista-inner{padding:36px 20px 52px;border-radius:0;min-height:100vh}
   .lista-close{top:18px;right:20px}
+  .iban-row{grid-template-columns:1fr;gap:4px;padding:11px 14px}
+  .iban-code{font-size:12px}
+  .iban-copy-btn{display:block;margin:6px 0 0 0;width:fit-content}
 }
+
 </style>
 </head>
 <body>
 
 <!-- HEADER -->
 <header class="site-header" id="site-header">
-  <a class="header-names" href="#hero">Biancamaria & Simone</a>
+  <a class="header-names" href="#hero">Biancamaria e Simone</a>
   <a class="header-lista" id="header-lista-btn" onclick="openLista()">Lista nozze</a>
 </header>
 
@@ -466,8 +689,8 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
   <div class="blob blob-2"></div>
   <div class="blob blob-3"></div>
 
-  <img class="hero-floral-frame desktop" src="cornice_trasp.png" alt="">
-  <img class="hero-floral-frame mobile" src="cornice_mobile.png" alt="">
+  <img class="hero-floral-frame desktop" src="cornice_trasp.png" alt="" onerror="this.style.display='none'">
+  <img class="hero-floral-frame mobile" src="cornice_mobile.png" alt="" onerror="this.style.display='none'">
 
   <div class="hero-inner">
     <div class="hero-eyebrow">Vi invitiamo al nostro matrimonio</div>
@@ -478,7 +701,7 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
     </h1>
     <div class="hero-rule"></div>
     <p class="hero-copy">
-      Con la gioia nel cuore, vi invitiamo a festeggiare con noi il giorno più bello.
+      Con la gioia nel cuore, vi invitiamo a condividere con noi il giorno più bello.
     </p>
     <div class="hero-when">
       <div class="hero-when-date">3 Ottobre 2026</div>
@@ -487,31 +710,47 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
   </div>
 </section>
 
+<!-- BRIDGE -->
+<div class="bridge">
+  <img class="bridge-photo" src="imgbiancasimone2mod.jpeg" alt="Biancamaria e Simone">
+  <p class="bridge-text">
+    Abbiamo preparato questa pagina per raccogliere tutto quello che c'è da sapere
+    sul nostro matrimonio.
+  </p>
+</div>
+
 <!-- INFO -->
 <section id="info">
   <div class="info-inner">
     <div class="info-kicker">Come, dove, quando</div>
-    <h2 class="info-title">Tutto quello che <em>serve sapere</em></h2>
 
     <!-- Foto location -->
     <div class="location-photo">
-      <img src="villafegotto2.png" alt="Villa Fegotto">
+      <img src="villafegotto2.png" alt="Villa Fegotto" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="location-photo-placeholder" style="display:none">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.4">
+          <path d="M10 60 L25 38 L35 48 L50 25 L70 60Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          <circle cx="58" cy="22" r="6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+        </svg>
+      </div>
     </div>
     <p class="location-desc">
-      Immersa tra gli ulivi e i vigneti dell'entroterra ibleo, Villa Fegotto è una dimora storica
-      di rara bellezza. Le sue corti in pietra dorata, i giardini profumati e la vista sulle colline
-      siciliane fanno da cornice alla nostra cerimonia.
+      La villa dispone di un parcheggio privato: arrivate direttamente in auto.
+      Vi aspettiamo intorno alle 16:00 nei giardini, dove si terrà la cerimonia con rito civile.
+      A seguire, resteremo nel cortile per l'aperitivo e la cena.
+      In caso di maltempo, la villa dispone di ampi spazi interni.
+      <br><br>
+      <em>La cerimonia si svolge su prato: tenetene conto per le scarpe!</em>
     </p>
 
     <hr class="section-divider">
 
-    <!-- Timeline verticale alternata -->
+    <!-- Timeline -->
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-content timeline-content-left">
           <span class="timeline-time">16:00</span>
-          <p class="timeline-event">Arrivo ospiti</p>
-          <p class="timeline-desc">Benvenuto nei giardini della villa</p>
+          <p class="timeline-event">Arrivo e benvenuto</p>
         </div>
         <div class="timeline-dot"></div>
         <div style="flex:1"></div>
@@ -522,26 +761,15 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
         <div class="timeline-content timeline-content-right">
           <span class="timeline-time">16:30</span>
           <p class="timeline-event">Cerimonia civile</p>
-          <p class="timeline-desc">Il momento più atteso</p>
         </div>
       </div>
       <div class="timeline-item">
         <div class="timeline-content timeline-content-left">
           <span class="timeline-time">A seguire</span>
-          <p class="timeline-event">Ricevimento</p>
-          <p class="timeline-desc">Cena con i sapori della cucina siciliana</p>
+          <p class="timeline-event">Aperitivo, cena e festeggiamenti</p>
         </div>
         <div class="timeline-dot"></div>
         <div style="flex:1"></div>
-      </div>
-      <div class="timeline-item">
-        <div style="flex:1"></div>
-        <div class="timeline-dot"></div>
-        <div class="timeline-content timeline-content-right">
-          <span class="timeline-time">Tardi</span>
-          <p class="timeline-event">Festa</p>
-          <p class="timeline-desc">Musica e balli fino a notte fonda</p>
-        </div>
       </div>
     </div>
 
@@ -561,7 +789,6 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
           <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           Apri in Google Maps
         </a>
-        <span class="parking-note">🚗 Parcheggio <strong>in loco</strong></span>
       </div>
     </div>
 
@@ -575,82 +802,110 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
     <h2 class="rsvp-title">Ci sarai?</h2>
     <p class="rsvp-sub">
       Vi chiediamo di confermare la vostra presenza entro il 3 agosto 2026.
-      Così facendo, ci renderete più facile l'organizzazione.
+      Ci aiuta tantissimo sapere per tempo chi ci sarà.
     </p>
     <div class="rsvp-deadline">Entro il 3 agosto 2026</div>
 
-    <form id="rsvp-form" action="https://formspree.io/f/XXXXXXXX" method="POST">
-      <!--
-        ═══════════════════════════════════════════════════════
-        OPZIONE A — Google Forms:
-        1. forms.google.com > nuovo modulo con i campi necessari
-        2. Impostazioni > Risposte > collega a Google Sheets
-        3. Sostituisci action con l'URL formResponse di Google
+    <div class="rsvp-how">
+      <div class="rsvp-how-step"><span class="rsvp-how-n">1</span><span>Inserite il nome di un invitato alla volta</span></div>
+      <div class="rsvp-how-step"><span class="rsvp-how-n">2</span><span>Fateci sapere se ci sarete</span></div>
+      <div class="rsvp-how-step"><span class="rsvp-how-n">3</span><span>Lasciate un messaggio in caso di allergie o preferenze alimentari - Attenzione: il menù sarà a base di pesce!</span></div>
+    </div>
 
-        OPZIONE B — Formspree + Google Sheets:
-        1. formspree.io > il tuo form > Integrations > Google Sheets
-        ═══════════════════════════════════════════════════════
-      -->
-      <div class="rsvp-presence">
-        <span class="rsvp-presence-label">Presenza</span>
-        <div class="presence-opts">
-          <button type="button" class="presence-opt" id="opt-yes" onclick="setPresence('yes')">Sì, ci sarò</button>
-          <button type="button" class="presence-opt" id="opt-no" onclick="setPresence('no')">Purtroppo no</button>
-        </div>
-        <input type="hidden" name="presenza" id="presenza-val" required>
+    <!-- STEP 1 — Ricerca -->
+    <div class="rsvp-step active" id="step-1">
+      <div class="search-row">
+        <div class="form-field"><label>Nome</label><input type="text" id="cerca-nome" placeholder="Mario" autocomplete="given-name"></div>
+        <div class="form-field"><label>Cognome <span style="font-size:10px;font-weight:300;text-transform:none;letter-spacing:0;color:var(--muted)">(opzionale)</span></label><input type="text" id="cerca-cognome" placeholder="Rossi" autocomplete="family-name"></div>
       </div>
-
-      <div class="form-two">
-        <div class="form-field">
-          <label>Nome</label>
-          <input type="text" name="nome" placeholder="Mario" required>
-        </div>
-        <div class="form-field">
-          <label>Cognome</label>
-          <input type="text" name="cognome" placeholder="Rossi" required>
-        </div>
+      <button class="btn-cerca" id="btn-cerca" onclick="cercaInvitato()">Cerca</button>
+      <div class="step-msg" id="step1-msg"></div>
+      <div id="step1-omonimi" class="omonimi-wrap" style="display:none">
+        <p class="omonimi-label">Abbiamo trovato più persone con questo nome. Seleziona la tua:</p>
+        <div class="omonimi-list" id="omonimi-list"></div>
       </div>
+      <div id="step1-retry" class="rsvp-retry" style="display:none">
+        <button class="btn-back" onclick="resetRicerca()">Riprova con un altro nome</button>
+      </div>
+      <p class="search-hint"></p>
+    </div>
 
+    <!-- STEP 2 — Conferma identità -->
+    <div class="rsvp-step" id="step-2">
+      <p class="rsvp-prompt">Abbiamo trovato questo nominativo. Sei tu?</p>
+      <div class="nucleo-card">
+        <div class="nucleo-card-nome" id="invitato-nome-display"></div>
+      </div>
+      <div class="confirm-opts">
+        <button type="button" class="confirm-opt" onclick="confermaIdentita(true)">Sì, sono io</button>
+        <button type="button" class="confirm-opt" onclick="confermaIdentita(false)">Non sono io</button>
+      </div>
+      <div class="step-msg" id="step2-msg"></div>
+      <div id="step2-retry" class="rsvp-retry" style="display:none">
+        <button class="btn-back" onclick="tornaARicerca()">Riprova con un altro nome</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 — Presenza -->
+    <div class="rsvp-step" id="step-3">
+      <p class="rsvp-greeting">Ciao <strong id="step3-nome"></strong>,<br>sarai presente il 3 ottobre?</p>
+      <div class="presence-opts">
+        <button type="button" class="presence-opt" id="opt-yes" onclick="setPresenza('si')">Sì, ci sarò</button>
+        <button type="button" class="presence-opt" id="opt-no" onclick="setPresenza('no')">Purtroppo no</button>
+      </div>
+      <div class="step-msg" id="step3-msg"></div>
+    </div>
+
+    <!-- STEP 4 — Note (solo se sì) -->
+    <div class="rsvp-step" id="step-4">
+      <p class="rsvp-prompt rsvp-prompt-lg">Perfetto. Vuoi lasciarci un messaggio? Hai allergie o preferenze alimentari da comunicarci?</p>
       <div class="form-field">
-        <label>Email <span style="font-size:10px;font-weight:300;text-transform:none;letter-spacing:0;color:var(--muted)">(opzionale)</span></label>
-        <input type="email" name="email" placeholder="mario@esempio.it">
+        <label class="rsvp-note-label">Note per noi <span>(opzionale)</span></label>
+        <textarea id="note-libere" rows="3" placeholder="Es. sono celiaco, sono allergico alle noci…"></textarea>
       </div>
+      <div class="rsvp-nav">
+        <button class="btn-send" id="btn-invia" onclick="inviaRSVP()">Invia conferma</button>
+        <button class="btn-back" onclick="goStep(3)">Torna indietro</button>
+      </div>
+      <div class="step-msg" id="step4-msg"></div>
+    </div>
 
-      <div class="guests-row" id="guests-row">
-        <div class="form-field">
-          <label>Chi porti con te? <span style="font-size:10px;font-weight:300;text-transform:none;letter-spacing:0;color:var(--muted)">(opzionale)</span></label>
-          <input type="text" name="accompagnatori" placeholder="es. mia moglie e nostra figlia">
-        </div>
-        <div class="form-two">
-          <div class="form-field">
-            <label>Di cui bambini</label>
-            <input type="number" name="bambini" min="0" max="20" placeholder="0">
-          </div>
-        </div>
+    <!-- STEP 5 — Assenza -->
+    <div class="rsvp-step" id="step-5">
+      <p class="rsvp-absence">Ci dispiace non averti con noi.<br><span>Grazie per avercelo fatto sapere.</span></p>
+      <div class="rsvp-nav">
+        <button class="btn-send" onclick="inviaAssenza()">Invia risposta</button>
+        <button class="btn-back" onclick="goStep(3)">Torna indietro</button>
       </div>
+      <div class="step-msg" id="step5-msg"></div>
+    </div>
 
-      <div style="display:none" aria-hidden="true">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+    <!-- STEP 6 — Grazie + altro partecipante -->
+    <div class="rsvp-step" id="step-6">
+      <div class="grazie-wrap">
+        <div class="grazie-titolo" id="grazie-titolo">Grazie</div>
+        <p class="grazie-testo" id="grazie-testo"></p>
+        <button class="btn-aggiungi btn-altro-wrap" id="btn-altro" onclick="nuovoInserimento()">
+          + Vuoi inserire un altro partecipante?
+        </button>
       </div>
-      <input type="hidden" name="_subject" value="RSVP Biancamaria e Simone">
-      <div class="h-captcha" data-sitekey="10000000-ffff-ffff-ffff-000000000001" style="margin-bottom:16px"></div>
-      <button type="submit" class="btn-send" id="rsvp-btn">Invia</button>
-      <div class="form-msg" id="rsvp-msg"></div>
-    </form>
+    </div>
+
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer class="main-footer">
-  <img class="footer-floral" src="footer_rose.png" alt="">
-
-  <div class="footer-names">Biancamaria & Simone</div>
-  <p class="footer-message">
-    Grazie per aver fatto parte della nostra storia.<br>
-    Non vediamo l'ora di condividere con voi questo giorno meraviglioso.
-  </p>
-  <p class="footer-date">3 · Ottobre · 2026 · Villa Fegotto · Chiaramonte Gulfi</p>
-  <a class="mf-lista-link" onclick="openLista()">Lista nozze</a>
+  <div class="footer-content">
+    <div class="footer-names">Biancamaria e Simone</div>
+    <p class="footer-message">
+      Grazie per aver fatto parte della nostra storia.<br>
+      Non vediamo l'ora di condividere con voi questo giorno meraviglioso.
+    </p>
+    <p class="footer-date">3 · Ottobre · 2026 · Villa Fegotto · Chiaramonte Gulfi</p>
+    <a class="mf-lista-link" onclick="openLista()">Lista nozze</a>
+  </div>
+  <img class="footer-bg" src="footer_rose.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
 </footer>
 
 
@@ -662,21 +917,30 @@ body{font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--pap
     <div class="lista-kicker">Lista nozze</div>
     <div class="lista-rule"></div>
     <p class="lista-intro">
-      Come viaggio di nozze abbiamo scelto la Nuova Zelanda. Sedici giorni, due isole,
-      un'infinità di paesaggi che non vediamo l'ora di scoprire insieme.
-      Se volete farci un regalo, potete regalarci un tramonto sul fiordo,
-      un'alba sul ghiacciaio, una sera sotto le stelle dell'emisfero australe.
+      Come viaggio di nozze abbiamo scelto la Nuova Zelanda.
+      Sedici giorni, due isole, un'infinità di paesaggi che non vediamo l'ora di scoprire insieme.
+    </p>
+    <p class="lista-intro">
+      Partiremo da Christchurch, nell'Isola del Sud, per risalire tra laghi glaciali,
+      fiordi e foreste pluviali. Dormiremo sotto il cielo stellato dell'emisfero australe a Lake Tekapo,
+      navigheremo il Milford Sound, cammineremo ai piedi dei ghiacciai alpini.
+      Poi attraverseremo lo Stretto di Cook in traghetto e continueremo nell'Isola del Nord -
+      tra vulcani attivi, sorgenti termali, boschi di sequoie
+      e la Contea degli Hobbit prima di ripartire da Auckland.
+    </p>
+    <p class="lista-intro">
+      Se volete essere complici nella nostra avventura, potete farlo qui
     </p>
 
     <div class="iban-caption">
       <button class="iban-caption-btn" onclick="toggleIban()" id="iban-btn">
-        Qui trovi i riferimenti per il bonifico
+        Qui trovate i riferimenti per il bonifico
       </button>
       <div class="iban-drawer" id="iban-drawer">
         <div class="iban-box">
           <div class="iban-row">
             <strong>Intestato a</strong>
-            <span>Simone Bettella</span>
+            <span>S Bettella & B Mastrandrea</span>
           </div>
           <div class="iban-row">
             <strong>IBAN</strong>
@@ -718,45 +982,230 @@ function closeLista(){
   document.getElementById('header-lista-btn').classList.remove('lista-active');
 }
 
-/* ── RSVP ── */
-function setPresence(val){
-  document.getElementById('opt-yes').className = 'presence-opt' + (val==='yes'?' yes-on':'');
-  document.getElementById('opt-no').className  = 'presence-opt' + (val==='no'?' no-on':'');
-  document.getElementById('presenza-val').value = val==='yes' ? 'Si' : 'No';
-  document.getElementById('guests-row').style.display = val==='yes' ? 'flex' : 'none';
+/* ── RSVP single-person flow ── */
+// Nuovo sheet invitati: nome | cognome | inserito
+const SHEET_CSV  = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRIDuhoqzn6sW9daZx084hwhBO9OcmOIlvvF6yUQbL6PS4b4L4QTo4OzZiTfA_q1SCdHEOOksv9GK_Q/pub?output=csv';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwYrQh3MLHcFRoW25IqRp5n_FRkZizra2ImKB_t9Qjd53P6c49NM6HRvlJWsRx3fA0e/exec';
+
+let dbInvitati     = null;
+let invitatoCorrente = null; // {nome, cognome, inserito}
+
+function norm(s){
+  if(!s) return '';
+  return s.toString().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/\s+/g,' ').trim();
 }
-document.getElementById('rsvp-form').addEventListener('submit', async function(e){
-  e.preventDefault();
-  if(this.querySelector('[name="_gotcha"]').value) return;
-  const btn = document.getElementById('rsvp-btn');
-  const msg = document.getElementById('rsvp-msg');
-  if(!document.getElementById('presenza-val').value){
-    msg.textContent = 'Indica se ci sarai o no.';
-    msg.className='form-msg err'; msg.style.display='block'; return;
+
+async function loadDB(){
+  // forza reload fresco ad ogni ricerca per vedere aggiornamenti "inserito"
+  const r = await fetch(SHEET_CSV + '&t=' + Date.now());
+  const text = await r.text();
+  const rows = text.trim().split('\n').slice(1);
+  dbInvitati = rows.map(row => {
+    const cols = row.split(',');
+    return {
+      nome:     (cols[0]||'').trim(),
+      cognome:  (cols[1]||'').trim(),
+      inserito: (cols[2]||'').trim().toUpperCase() === 'INSERITO',
+    };
+  });
+  return dbInvitati;
+}
+
+// Calcola quante lettere del cognome mostrare per disambiguare tra omonimi
+function inizialiCognome(candidati, corrente) {
+  const nCorrC = norm(corrente.cognome);
+  for (let len = 1; len <= 4; len++) {
+    const prefix = nCorrC.slice(0, len);
+    const conflicts = candidati.filter(c =>
+      c !== corrente && norm(c.cognome).slice(0, len) === prefix
+    );
+    if (conflicts.length === 0) {
+      return corrente.cognome.slice(0, len);
+    }
   }
-  btn.disabled=true; btn.textContent='Invio...';
-  try{
-    const r = await fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}});
-    if(r.ok){
-      msg.textContent = 'Perfetto, ci vediamo il 3 ottobre.';
-      msg.className='form-msg ok'; msg.style.display='block';
-      this.reset();
-      document.getElementById('guests-row').style.display='none';
-      document.getElementById('opt-yes').className='presence-opt';
-      document.getElementById('opt-no').className='presence-opt';
-      document.getElementById('presenza-val').value='';
-      btn.textContent='Inviato';
-    } else { throw new Error(); }
+  return corrente.cognome.slice(0, 4);
+}
+
+function mostraOmonimi(candidati) {
+  const wrap = document.getElementById('step1-omonimi');
+  const list = document.getElementById('omonimi-list');
+  list.innerHTML = '';
+  candidati.forEach(inv => {
+    const hint = inizialiCognome(candidati, inv);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'omonimi-opt';
+    btn.innerHTML = `
+      <span class="omonimi-opt-nome">${inv.nome} ${hint}</span>
+      <span class="omonimi-opt-arrow">→</span>`;
+    btn.addEventListener('click', () => selezionaInvitato(inv));
+    list.appendChild(btn);
+  });
+  wrap.style.display = 'block';
+}
+
+function selezionaInvitato(inv) {
+  invitatoCorrente = inv;
+  if (inv.inserito) {
+    document.getElementById('step1-msg').textContent = 'Abbiamo già ricevuto la tua risposta, grazie!';
+    document.getElementById('step1-omonimi').style.display = 'none';
+    return;
+  }
+  document.getElementById('invitato-nome-display').textContent = inv.nome + ' ' + inv.cognome;
+  document.getElementById('step1-omonimi').style.display = 'none';
+  document.getElementById('step1-retry').style.display = 'none';
+  goStep(2);
+}
+
+async function cercaInvitato(){
+  const nome    = document.getElementById('cerca-nome').value.trim();
+  const cognome = document.getElementById('cerca-cognome').value.trim();
+  const msg     = document.getElementById('step1-msg');
+  const btn     = document.getElementById('btn-cerca');
+  if(!nome){ msg.textContent = 'Inserisci almeno il tuo nome.'; return; }
+  btn.disabled = true; btn.textContent = 'Ricerca…'; msg.textContent = '';
+  document.getElementById('step1-omonimi').style.display = 'none';
+  document.getElementById('step1-retry').style.display = 'none';
+  try {
+    const db = await loadDB();
+    const nN = norm(nome), nC = norm(cognome);
+
+    // Se l'utente ha inserito anche il cognome: match esatto
+    if (nC) {
+      const trovato = db.find(i => norm(i.nome)===nN && norm(i.cognome)===nC);
+      if (trovato) {
+        invitatoCorrente = trovato;
+        if (trovato.inserito) {
+          msg.textContent = 'Abbiamo già ricevuto la tua risposta, grazie!';
+          btn.disabled = false; btn.textContent = 'Cerca';
+          return;
+        }
+        document.getElementById('invitato-nome-display').textContent = trovato.nome + ' ' + trovato.cognome;
+        goStep(2);
+      } else {
+        msg.textContent = "Non abbiamo trovato il tuo nome. Controlla di averlo scritto come nell'invito.";
+        document.getElementById('step1-retry').style.display = 'block';
+      }
+    } else {
+      // Solo nome: trova tutti i match
+      const candidati = db.filter(i => norm(i.nome)===nN);
+      if (candidati.length === 0) {
+        msg.textContent = "Non abbiamo trovato il tuo nome. Controlla di averlo scritto come nell'invito.";
+        document.getElementById('step1-retry').style.display = 'block';
+      } else if (candidati.length === 1) {
+        // Un solo risultato: procedi come match esatto
+        selezionaInvitato(candidati[0]);
+      } else {
+        // Più risultati: mostra selezione con iniziali cognome
+        mostraOmonimi(candidati);
+      }
+    }
+  } catch(e) {
+    msg.textContent = 'Errore di connessione. Riprova tra qualche secondo.';
+  }
+  btn.disabled = false; btn.textContent = 'Cerca';
+}
+
+function confermaIdentita(siamo){
+  if(!siamo){
+    document.getElementById('step2-msg').textContent = 'Nessun problema, riprova con il tuo nome.';
+    document.getElementById('step2-retry').style.display = 'block';
+    return;
+  }
+  document.getElementById('step3-nome').textContent = invitatoCorrente.nome;
+  document.getElementById('opt-yes').className = 'presence-opt';
+  document.getElementById('opt-no').className  = 'presence-opt';
+  goStep(3);
+}
+
+function tornaARicerca(){
+  document.getElementById('step2-msg').textContent = '';
+  document.getElementById('step2-retry').style.display = 'none';
+  resetRicerca();
+  goStep(1);
+}
+
+function setPresenza(val){
+  document.getElementById('opt-yes').className = 'presence-opt'+(val==='si'?' yes-on':'');
+  document.getElementById('opt-no').className  = 'presence-opt'+(val==='no'?' no-on':'');
+  document.getElementById('step3-msg').textContent = '';
+  setTimeout(()=>{
+    if(val==='si'){ document.getElementById('note-libere').value=''; goStep(4); }
+    else { goStep(5); }
+  }, 280);
+}
+
+async function inviaRSVP(){
+  const btn  = document.getElementById('btn-invia');
+  const msg  = document.getElementById('step4-msg');
+  const note = document.getElementById('note-libere').value.trim();
+  btn.disabled = true; btn.textContent = 'Invio…'; msg.textContent = '';
+  const payload = {
+    tipo:      'presenza',
+    nome:      invitatoCorrente.nome,
+    cognome:   invitatoCorrente.cognome,
+    note:      note || '—',
+    timestamp: new Date().toLocaleString('it-IT'),
+  };
+  try {
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body:JSON.stringify(payload), headers:{'Content-Type':'application/json'} });
+    document.getElementById('grazie-titolo').textContent = "Non vediamo l'ora";
+    document.getElementById('grazie-testo').textContent = `Perfetto ${invitatoCorrente.nome}, ci vediamo il 3 ottobre a Villa Fegotto.`;
+    goStep(6);
   } catch {
-    msg.textContent='Qualcosa è andato storto. Riprova o scrivici direttamente.';
-    msg.className='form-msg err'; msg.style.display='block';
-    btn.disabled=false; btn.textContent='Invia';
+    msg.textContent = 'Qualcosa è andato storto. Riprova o scrivici direttamente.';
+    btn.disabled = false; btn.textContent = 'Invia conferma';
   }
-});
+}
+
+async function inviaAssenza(){
+  const payload = {
+    tipo:      'assenza',
+    nome:      invitatoCorrente.nome,
+    cognome:   invitatoCorrente.cognome,
+    timestamp: new Date().toLocaleString('it-IT'),
+  };
+  try {
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body:JSON.stringify(payload), headers:{'Content-Type':'application/json'} });
+  } catch {}
+  document.getElementById('grazie-titolo').textContent = 'Grazie';
+  document.getElementById('grazie-testo').textContent = 'Ci dispiace non averti con noi. Speriamo di festeggiare insieme presto.';
+  goStep(6);
+}
+
+function resetRicerca(){
+  document.getElementById('cerca-nome').value = '';
+  document.getElementById('cerca-cognome').value = '';
+  document.getElementById('step1-msg').textContent = '';
+  document.getElementById('step1-retry').style.display = 'none';
+  document.getElementById('step1-omonimi').style.display = 'none';
+  document.getElementById('cerca-nome').focus();
+}
+
+function nuovoInserimento(){
+  document.getElementById('cerca-nome').value = '';
+  document.getElementById('cerca-cognome').value = '';
+  document.getElementById('step1-msg').textContent = '';
+  document.getElementById('step1-omonimi').style.display = 'none';
+  invitatoCorrente = null;
+  goStep(1);
+  document.getElementById('cerca-nome').focus();
+}
+
+function goStep(n){
+  document.querySelectorAll('.rsvp-step').forEach(el => el.classList.remove('active'));
+  document.getElementById('step-'+n).classList.add('active');
+  document.getElementById('rsvp').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+document.getElementById('cerca-nome').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('cerca-cognome').focus(); });
+document.getElementById('cerca-cognome').addEventListener('keydown', e => { if(e.key==='Enter') cercaInvitato(); });
 
 /* ── IBAN offuscato ── */
 (function(){
-  const p = ['IT','··',' ','····',' ','····',' ','····',' ','····',' ','····',' ','···'];
+  const p = ['IT45',' ','E036',' ','6901',' ','6007',' ','2824',' ','5603',' ','298'];
   const full = p.join('');
   document.getElementById('iban-display').textContent = full;
   window._iban = full;
